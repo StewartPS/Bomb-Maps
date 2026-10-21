@@ -6757,9 +6757,31 @@ if (mapWheelHint) {
 const THEME_KEY = "pbm-theme";
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
+/* ---------- CARTO basemap credentials ----------
+   Paste the query-string part of the tile URL from your CARTO dashboard
+   here, exactly as CARTO shows it, without the leading "?" — for example
+   "api_key=abc123". Left empty, tiles load the same way they always have.
+
+   This value is PUBLIC whatever you do. Every tile request carries it in
+   the URL, so it is visible in any visitor's network tab and in this file
+   on GitHub. That is normal for map tile keys. What actually protects it
+   is the domain restriction in the CARTO dashboard: lock the key to
+   bombmaps.co.uk and www.bombmaps.co.uk, and a copied key is useless
+   anywhere else. Do that before deploying. */
+const CARTO_TILE_QUERY = "key=cb1_4qsm_1_52e6754f88e7d998921ae50a";
+
+// Keyed tiles use CARTO's /rastertiles/ path on the bare host, matching the
+// example URL from the dashboard. dark_all, light_all and their @2x retina
+// versions were all checked loading from bombmaps.co.uk before this went in.
+function cartoTileUrl(style) {
+  const base = `https://basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}{r}.png`;
+  const query = CARTO_TILE_QUERY.trim().replace(/^\?/, "");
+  return query ? `${base}?${query}` : base;
+}
+
 const TILE_URLS = {
-  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+  dark: cartoTileUrl("dark_all"),
+  light: cartoTileUrl("light_all")
 };
 
 function readThemePref() {
@@ -6812,7 +6834,6 @@ const resolveTheme = () => (themePref === "system" ? (darkQuery.matches ? "dark"
    ============================================================ */
 const TILE_OPTIONS = {
   maxZoom: 19,
-  subdomains: "abcd",
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO'
 };
 

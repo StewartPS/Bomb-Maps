@@ -140,7 +140,7 @@
     </script>
 
     <link rel="preconnect" href="https://unpkg.com">
-    <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin>
+    <link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <!-- ============================================================
          CACHE BUSTING — bump ?v= on every release
@@ -150,13 +150,13 @@
          old files until the cache expires. Changing the query string makes
          the URL new, so the browser has no choice but to fetch it.
 
-         To release: find and replace ?v=1.14.9 with the next number in BOTH
+         To release: find and replace ?v=1.14.10 with the next number in BOTH
          index.html and news.html, and set DATA_VERSION in js/app.js to the
          same number — the data files it fetches on demand (county slices,
          the potential-sites layer, the V-weapon impacts) get their ?v= from
          there, not from this file.
          ============================================================ -->
-    <link rel="stylesheet" href="css/style.css?v=1.14.9">
+    <link rel="stylesheet" href="css/style.css?v=1.14.10">
   </head>
   <body>
     <!-- ============================================================
@@ -962,7 +962,7 @@
          the input tools/build-county-slices.js slices. Do not add it
          back as a script tag.
          ============================================================ -->
-    <script src="data/county-index.js?v=1.14.9"></script>
-    <script src="js/app.js?v=1.14.9"></script>
+    <script src="data/county-index.js?v=1.14.10"></script>
+    <script src="js/app.js?v=1.14.10"></script>
   </body>
 </html>

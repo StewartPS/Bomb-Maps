@@ -101,7 +101,7 @@ async function run() {
 
     let tiles = [];
     page.on("request", (r) => { if (r.url().includes("cartocdn")) tiles.push(r.url()); });
-    await page.route("**://*.basemaps.cartocdn.com/**", (r) =>
+    await page.route("**://*basemaps.cartocdn.com/**", (r) =>
       r.fulfill({ status: 200, contentType: "image/png", body: PIXEL }));
     await page.route("**://www.googletagmanager.com/**", (r) => r.abort());
 
