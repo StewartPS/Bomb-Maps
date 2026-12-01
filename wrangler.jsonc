@@ -12,10 +12,11 @@
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true, "head_sampling_rate": 1 },
 
-  // Uncomment once bombmaps.co.uk's nameservers point at Cloudflare (see MIGRATION.md).
-  // Until then the site is reachable at https://bomb-maps.<your-subdomain>.workers.dev.
+  // The site's own domain (the workers.dev address keeps working too).
+  // Also at https://bomb-maps.stewartps.workers.dev.
   // www is redirected to it by a Cloudflare redirect rule on the zone (as for Sweep).
-  // "routes": [{ "pattern": "bombmaps.co.uk", "custom_domain": true }],
+  "routes": [{ "pattern": "bombmaps.co.uk", "custom_domain": true }],
+  "workers_dev": true,
 
   "assets": {
     "directory": "./",

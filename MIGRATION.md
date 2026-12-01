@@ -1,5 +1,7 @@
 # Moving bombmaps.co.uk from GitHub Pages to Cloudflare Workers
 
+**Status (1 Dec 2026):** done. The zone is on Cloudflare (nameservers isabel/neil.ns.cloudflare.com, set at Fasthosts), the apex is a Worker custom domain, and www 301s to the apex via a redirect rule. The steps below are kept for reference.
+
 Set up the same way as Sweep Check: the repo deploys to a Cloudflare Worker on every push to
 `main` (Workers Builds). Static files are served straight from Cloudflare's edge as Workers
 static assets. Only `/api/*` and `/news.html` run Worker code (`worker/index.js`).
