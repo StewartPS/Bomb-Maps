@@ -4,12 +4,18 @@ Live at [bombmaps.co.uk](https://bombmaps.co.uk). Previously "Plymouth Bomb
 Map"; renamed in v1.9.0 now that coverage spans fifteen towns across Devon and
 Cornwall.
 
+## Hosting
+
+Since 1 December 2026 the site runs on **Cloudflare Workers** (static assets), set up like
+Sweep Check. Pushing `main` deploys it automatically (Workers Builds, about a minute). See
+`MIGRATION.md` for how it is wired up, and `npm test` for the smoke test.
+
 ## Releasing a change
 
 **Bump `?v=` in `index.html` and `news.html` before you push.** Find and
 replace `?v=1.9.1` with the next number in both files.
 
-GitHub Pages tells browsers to hold on to CSS and JS, so pushing alone doesn't
+Browsers hold on to CSS and JS (a day, per `_headers`), so pushing alone doesn't
 reach anyone who has visited before — they keep the old files until their
 cache expires, which is why every update seemed to need a manual cache clear.
 Changing the query string makes the URL new, so the browser must re-fetch.
