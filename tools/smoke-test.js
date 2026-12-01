@@ -44,7 +44,11 @@ function makeLeafletStub(state) {
       bringToBack() { return obj; },
       bringToFront() { return obj; }
     };
-    return obj;
+    // Unmodelled layer methods (once, getLayers, setZIndex…) chain as no-ops.
+    const proxy = new Proxy(obj, {
+      get: (t, k) => (k in t || typeof k === "symbol" || k === "then" ? t[k] : () => proxy)
+    });
+    return proxy;
   };
 
   const bounds = (points) => ({
@@ -58,7 +62,9 @@ function makeLeafletStub(state) {
     isValid() { return points.length > 0; }
   });
 
-  const map = {
+  // Any Leaflet map method the stub doesn't model is a chainable no-op, so
+  // new map features don't break the smoke test until they need real data.
+  const mapBase = {
     fitBounds(b) { state.calls.push(["fitBounds", b]); return map; },
     flyToBounds(b) { state.calls.push(["flyToBounds", b]); return map; },
     flyTo(c, z) { state.calls.push(["flyTo", c, z]); return map; },
@@ -67,8 +73,16 @@ function makeLeafletStub(state) {
     invalidateSize() { return map; },
     on() { return map; },
     removeLayer() { return map; },
-    addLayer() { return map; }
+    addLayer() { return map; },
+    getContainer() { return window.document.getElementById("map") || window.document.body; },
+    getCenter() { return { lat: 50.37, lng: -4.14 }; },
+    getBounds() { return { contains: () => true, pad() { return this; }, getNorth: () => 0, getSouth: () => 0, getEast: () => 0, getWest: () => 0 }; },
+    getSize() { return { x: 1024, y: 768 }; },
+    hasLayer() { return false; }
   };
+  const map = new Proxy(mapBase, {
+    get: (t, k) => (k in t || typeof k === "symbol" ? t[k] : () => map)
+  });
 
   return {
     map: () => map,
@@ -81,7 +95,18 @@ function makeLeafletStub(state) {
     divIcon: (o) => o,
     canvas: () => ({}),
     latLngBounds: bounds,
-    control: { zoom: () => layer("zoomControl") }
+    // L.control is both a factory namespace and, in Leaflet, L.Control is a
+    // class the app extends for its own map buttons (locate, layers…).
+    control: Object.assign(() => layer("control"), { zoom: () => layer("zoomControl") }),
+    Control: {
+      extend: (proto) => function StubControl(opts) {
+        const c = layer("customControl");
+        Object.assign(c, proto, { options: { ...(proto.options || {}), ...(opts || {}) } });
+        return c;
+      }
+    },
+    DomUtil: { create: (tag) => window.document.createElement(tag) },
+    DomEvent: { disableClickPropagation() {}, disableScrollPropagation() {}, on() { return this; }, stopPropagation() {}, preventDefault() {} }
   };
 }
 
@@ -228,23 +253,23 @@ if (t.COUNTIES) {
   failures.push("COUNTIES was not built");
 }
 
-/* Analytics consent. The banner is injected by an inline script in the head,
-   which jsdom's "outside-only" mode doesn't execute, so these check the
-   source text rather than the live DOM — enough to catch the two ways this
-   silently breaks: a placeholder ID shipped to production, and a consent
-   default with no way for anyone to change it. */
+/* Analytics consent. Since v1.14 analytics is granted by default with no
+   banner (see the GA comment in index.html for why). These check the source
+   text for the two things that must still hold: a real measurement ID, and
+   advertising storage denied. If a banner is ever restored, restore the
+   denied-default + banner checks with it. */
 ["index.html", "news.html"].forEach((file) => {
   const src = fs.readFileSync(path.join(ROOT, file), "utf8");
   check(`${file}: GA measurement ID is real, not a placeholder`,
     /window\.GA_ID = "G-(?!X)[A-Z0-9]+"/.test(src));
-  check(`${file}: consent defaults to denied`,
-    /analytics_storage: "denied"/.test(src));
-  check(`${file}: a consent banner exists to grant it`,
-    /consent-banner/.test(src) && /data-consent="granted"/.test(src) && /data-consent="denied"/.test(src),
+  check(`${file}: advertising storage is denied`,
+    /ad_storage: "denied"/.test(src) && /ad_user_data: "denied"/.test(src) && /ad_personalization: "denied"/.test(src));
+  const analyticsDenied = /analytics_storage: "denied"/.test(src);
+  const hasBanner = /consent-banner/.test(src);
+  check(`${file}: analytics consent is either granted, or denied with a banner to grant it`,
+    !analyticsDenied || hasBanner,
     "denied-by-default with no banner means GA reports stay empty forever");
 });
-check("consent banner is styled",
-  /\.consent-banner\s*\{/.test(fs.readFileSync(path.join(ROOT, "css/style.css"), "utf8")));
 
 // Branding actually changed everywhere it should have.
 check("title uses the new name", /Bomb Maps/.test(doc.title));

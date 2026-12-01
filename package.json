@@ -1,0 +1,15 @@
+{
+  "name": "bomb-maps",
+  "private": true,
+  "description": "Bomb Maps (bombmaps.co.uk): wartime bombing records and modern UXO finds across the UK",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build:pages": "node tools/build-seo-pages.js",
+    "test": "node tools/smoke-test.js"
+  },
+  "devDependencies": {
+    "jsdom": "*",
+    "wrangler": "^4.151.0"
+  }
+}

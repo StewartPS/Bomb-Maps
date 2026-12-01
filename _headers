@@ -1,0 +1,21 @@
+# Response headers for the static site (Cloudflare Workers static assets).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), payment=(), geolocation=(self)
+
+# CSS/JS/data are requested with ?v=<release>, so a release always gets a new URL.
+# A day's cache is safe as long as ?v= is bumped (see README "Releasing a change").
+/css/*
+  Cache-Control: public, max-age=86400
+/js/*
+  Cache-Control: public, max-age=86400
+/data/*
+  Cache-Control: public, max-age=86400
+
+# The live-incident feed must never be cached: it has to reach people within a minute.
+/data/incident.json
+  ! Cache-Control
+  Cache-Control: no-store

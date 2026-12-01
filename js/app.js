@@ -1348,6 +1348,31 @@ const falmouthRecords = [
       { label: "CWGC: Falmouth Cemetery", url: "https://www.cwgc.org/our-war-graves-your-history/explore-great-britain/south-west-region/falmouth-cemetery/" },
       { label: "The Poly, Falmouth: Bombs on Falmouth (war records)", url: "https://thepoly.org/history-archive/item/56/bombs-on-falmouth" }
     ]
+  },
+  {
+    id: "falmouth-docks-2026",
+    title: "Falmouth Docks, off Pendennis Headland",
+    status: "found",
+    statusLabel: "Found UXO",
+    date: "21–24 September 2026",
+    sortYear: 2026,
+    confidence: "Confirmed incident, approximate point in the water",
+    lat: 50.1505,
+    lng: -5.0465,
+    accuracyRadiusM: 250,
+    bombType: "HE",
+    cordonRadiusM: 755,
+    disposal: "Lifted from the seabed by Royal Navy clearance divers of Bravo Squadron (HMNB Devonport), towed to a deep-water area offshore and destroyed in a controlled explosion.",
+    evacuationProperties: 339,
+    evacuationNote: "Residents of 339 homes were asked to leave by 9am on Wednesday 23 September. Rail services between Falmouth Town and Falmouth Docks were suspended, and All Saints Church on Killigrew Street opened as a respite centre.",
+    casualties: 0,
+    summary: "A suspected American air-dropped WWII bomb was found in the water near Falmouth Docks, around 40m off Pendennis Headland. The cordon was widened in stages to 755m and 339 homes were evacuated while Royal Navy divers assessed it, before the device was towed out to deep water and detonated.",
+    note: "Reports disagree on the weight: some give 250kg, while the Royal Navy officer quoted at the scene described a 250lb (about 115kg) American general-purpose bomb, so no weight is recorded here. Unusually for the South West, this was an Allied bomb rather than a German one.",
+    sources: [
+      { label: "RTÉ: Over 300 homes evacuated as suspected unexploded WWII bomb found in UK (23 Sep 2026)", url: "https://www.rte.ie/news/newslens/2026/0923/1592630-evacuation-wwii-bomb/" },
+      { label: "LBC: Residents evacuated after unexploded American WWII bomb found beside Cornwall dock", url: "https://www.lbc.co.uk/article/falmouth-bomb-evacuated-world-war-ii-5Hjdhq9_2/" },
+      { label: "Yahoo News: Unexploded WW2 bomb detonated at sea", url: "https://www.yahoo.com/news/world/articles/unexploded-ww2-bomb-detonated-sea-165825406.html" }
+    ]
   }
 ];
 
@@ -3741,6 +3766,28 @@ const traffordRecords = [
     note: "Stretford, Old Trafford, Sale, Timperley and Urmston were all hit by bombs intended for the industrial estate — the ordinary consequence of night bombing aimed at a factory.",
     sources: [
       { label: "Exploring Trafford's Heritage: Remembering the Manchester Blitz", url: "https://exploringtraffordsheritage.omeka.net/exhibits/show/remembering-the-manchester-bli" }
+    ]
+  },
+  {
+    id: "sale-firs-road-2026",
+    title: "Firs Road, Sale",
+    status: "found",
+    statusLabel: "Found UXO",
+    date: "24 November 2026",
+    sortYear: 2026,
+    confidence: "Confirmed incident, street-level point",
+    lat: 53.4255,
+    lng: -2.3485,
+    accuracyRadiusM: 200,
+    bombType: "unknown",
+    cordonRadiusM: 200,
+    disposal: "Removed by an Explosive Ordnance Disposal team and destroyed in a controlled explosion nearby.",
+    evacuationNote: "Nearby homes were evacuated as a precaution; no total was published.",
+    casualties: 0,
+    summary: "Greater Manchester Police were called just before midday to a suspected WWII device found at a property on Firs Road, Sale. A 200m cordon was put in place and nearby homes evacuated until a bomb disposal team removed the device that evening for a controlled explosion.",
+    note: "Residents said they had been told it was a three-inch mortar round, but police only described it as a suspected wartime device. The street runs for several hundred metres, so the pin marks the road rather than the house.",
+    sources: [
+      { label: "Brit Brief (citing Manchester Evening News): WWII bomb found in Sale, 200m cordon in place (24 Nov 2026)", url: "https://britbrief.co.uk/crime/police/wwii-bomb-found-in-sale-homes-evacuated-200m-cordon.html" }
     ]
   }
 ];
@@ -6294,7 +6341,7 @@ let activeCounty = COUNTY_ALL;
    the same cache-busting reason — these files are fetched by script and
    would otherwise be served stale from cache long after a data update.
    ============================================================ */
-const DATA_VERSION = "1.14.9";
+const DATA_VERSION = "1.14.11";
 
 // Prebuilt county bounding boxes from data/county-index.js. Tiny, always
 // loaded, and enough to frame a county before its outline arrives.

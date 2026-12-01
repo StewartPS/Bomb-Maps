@@ -1,0 +1,22 @@
+# Everything here is in the repo but must NOT be served on the public site.
+.git
+.gitignore
+.gitattributes
+.DS_Store
+**/.DS_Store
+.wrangler
+.dev.vars
+node_modules
+worker
+migrations
+tools
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+MIGRATION.md
+facebook-post.md
+_preview-og.png
+.sitemap-lastmod.json
+CNAME
+data/source

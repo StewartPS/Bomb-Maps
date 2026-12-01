@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bombmaps.co.uk/</loc>
-    <lastmod>2026-08-19</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -293,6 +293,11 @@
   <url>
     <loc>https://bombmaps.co.uk/records/oakfield-road-altrincham-1940/</loc>
     <lastmod>2026-08-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bombmaps.co.uk/records/sale-firs-road-2026/</loc>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -1266,6 +1271,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bombmaps.co.uk/records/falmouth-docks-2026/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bombmaps.co.uk/records/truro-infirmary-1942/</loc>
     <lastmod>2026-08-18</lastmod>
     <priority>0.7</priority>
@@ -1342,7 +1352,7 @@
   </url>
   <url>
     <loc>https://bombmaps.co.uk/counties/greater-manchester/</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1397,7 +1407,7 @@
   </url>
   <url>
     <loc>https://bombmaps.co.uk/counties/cornwall/</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
